@@ -1,0 +1,35 @@
+# API 金鑰和環境變數 (重要!)
+.env
+.env.*
+*.key
+api_keys.json
+secrets.json
+credentials.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Streamlit
+.streamlit/
+
+# 系統文件
+.DS_Store
+Thumbs.db
+
+# 日誌
+*.log
+logs/
+
+# 暫存
+*.tmp
+*.temp
+*.bak
