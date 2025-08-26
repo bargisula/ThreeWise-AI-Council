@@ -1,31 +1,29 @@
+# 檔案路徑：multiLLM/llm_agents/gemini_agent.py (替換原有的)
+# AI三賢會 2.0 - 增強版 Gemini Agent，支持角色描述
+
 import google.generativeai as genai
 import os
 
 class GeminiAgent:
-    def __init__(self, model="gemini-1.5-flash", role=None):
+    def __init__(self, model="gemini-1.5-flash", role=None, description=None):
         self.model_name = model
         self.role = role
+        self.description = description
         genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
         self.model = genai.GenerativeModel(model)
 
     def generate(self, prompt):
         try:
-            if self.role:
-                final_prompt = f"""你是一個{self.role}。請務必用繁體中文回應。
+            if self.role and self.description:
+                final_prompt = f"""你是一個{self.role}。你的專業特色是：{self.description}
 
-作為{self.role}，你的特色是：
-- 提供實用的優化建議
-- 改進現有的方案和流程
-- 注重效率和實用性
-- 給出可操作的具體建議
-
-請用繁體中文詳細回應以下內容：
+請務必用繁體中文回應，並充分展現你作為{self.role}的專業視角。
 
 {prompt}
 
-注意：請確保你的回答完全使用繁體中文，重點提供優化和改進的建議。"""
+重要：請確保回答完全使用繁體中文，並體現出{self.description}的專業特色。"""
             else:
-                final_prompt = f"請務必用繁體中文回應以下內容：\n\n{prompt}"
+                final_prompt = f"請用繁體中文回應：{prompt}"
             
             response = self.model.generate_content(final_prompt)
             return response.text

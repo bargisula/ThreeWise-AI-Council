@@ -1,35 +1,29 @@
-# 檔案：anthropic_agent.py
+# 檔案路徑：multiLLM/llm_agents/anthropic_agent.py (替換原有的)
+# AI三賢會 2.0 - 增強版 Anthropic Agent，支持角色描述
 
 import anthropic
 import os
 
 class AnthropicAgent:
-    def __init__(self, model="claude-3-haiku-20240307", role=None):
+    def __init__(self, model="claude-3-haiku-20240307", role=None, description=None):
         self.model = model
         self.role = role
+        self.description = description
         self.client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
     def generate(self, prompt):
         try:
-            # 在 prompt 中使用 self.role (如果存在)
-            if self.role:
-                system_prompt = f"""你是一個{self.role}。請務必用繁體中文回應。
+            if self.role and self.description:
+                final_prompt = f"""你是一個{self.role}。你的專業特色是：{self.description}
 
-作為{self.role}，你的特色是：
-- 進行深度的批判性思考和分析
-- 質疑問題的各個方面
-- 提供理性和邏輯性的觀點
-- 挖掘問題的深層次含義
-
-請用繁體中文詳細分析以下內容：
+請務必用繁體中文回應，並充分展現你作為{self.role}的專業視角。
 
 {prompt}
 
-注意：請確保你的回答完全使用繁體中文，展現批判性思維。"""
-                final_prompt = system_prompt
+重要：請確保你的回答完全使用繁體中文，並體現出{self.description}的專業特色。"""
             else:
-                final_prompt = f"請務必用繁體中文回應以下內容：\n\n{prompt}"
-            
+                final_prompt = f"請用繁體中文回應：{prompt}"
+                
             response = self.client.messages.create(
                 model=self.model,
                 max_tokens=1024,
